@@ -183,7 +183,7 @@ max=$((2 * (n - 3)))
 printf "tree\tRF_concatenation\tnRF_concatenation\tRF_astral\tnRF_astral\n" > locus_tree_rf.tsv
 
 paste <(gotree compare trees --rf -i concatenated_partitioned_og_root.tree -c 10_ml_trees.nwk) \
-      <(gotree compare trees --rf -i astral_tree_og_root.nwk -c 10_ml_trees.nwk) |
+      <(gotree compare trees --rf -i astral_tree_og_root.tree -c 10_ml_trees.nwk) |
 awk -v m=$max '{printf "%d\t%d\t%.3f\t%d\t%.3f\n", NR, $1, $1/m, $2, $2/m}' >> locus_tree_rf.tsv
 
 cat locus_tree_rf.tsv
