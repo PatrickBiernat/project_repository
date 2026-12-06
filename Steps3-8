@@ -36,7 +36,7 @@ cd ~/phylogenomic_analysis/orthomam_dataset
 
 ### mafft alignment (loop)
 for file in *.fasta; do
-    ~/mafft-linux64/mafft.bat --auto "$file” > “${file%.fasta}_mafft.fasta"
+    ~/mafft-linux64/mafft.bat --auto "$file" > "${file%.fasta}_mafft.fasta"
 done
 
 ### print the alignment length (number of sites) of each locus for our project summary table
