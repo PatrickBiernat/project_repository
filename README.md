@@ -17,3 +17,16 @@ Bioinformatics Final Project Repository
 # Plot the trees. Plot the concatenation ML tree and the ASTRAL tree, rooted with the outgroup Ornithorhynchus anatinus and showing branch support values (for example, FigTree, or plotting libraries in R or Python).
 
 # Compare the trees and discuss. Compare the two rooted trees and identify any nodes where they differ, for example by calculating the Robinson–Foulds (RF) distance. Discuss possible causes of any differences, such as incomplete lineage sorting, gene tree estimation error, limited phylogenetic signal in individual loci, or model choice. If the trees agree, discuss why that might be the case.
+
+
+About section. State the research goal, explain why you chose the approach presented, and describe alternative approaches that could be considered. If you tested and rejected any alternatives, explain why.
+Step-by-step documentation. Document every step of the analysis, including simple text and data manipulations. For each step, provide:
+
+    A description of the tool used
+    The relevant options available
+    Any caveats to using the tool
+    The command used
+
+Challenges. Describe any challenges you encountered, whether minor or significant, and how you resolved them.
+Bibliography. Provide a brief list of citations for the computational tools used.
+Use of AI tools. Explicitly report any use of AI tools in the project. State which tools were used, for which tasks (such as writing or debugging code), and how you verified their output. If no AI tools were used, state this.
