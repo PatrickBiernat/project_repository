@@ -1,0 +1,3 @@
+RF distance: 2
+Maximum RF: 14
+Normalized RF: 0.143

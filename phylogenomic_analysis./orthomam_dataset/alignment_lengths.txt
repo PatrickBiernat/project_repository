@@ -1,0 +1,10 @@
+locus_41_mafft.fasta 999
+locus_42_mafft.fasta 1995
+locus_43_mafft.fasta 3000
+locus_44_mafft.fasta 3993
+locus_45_mafft.fasta 4962
+locus_46_mafft.fasta 6021
+locus_47_mafft.fasta 6725
+locus_48_mafft.fasta 8115
+locus_49_mafft.fasta 9310
+locus_50_mafft.fasta 9300
