@@ -1,6 +1,9 @@
 # project_repository
 Bioinformatics Final Project Repository
 
+## Research Question:
+*Are the areas that show differences between the ASTRAL and concatenation trees the same ones that differ between our ASTRAL tree and the reference tree.*
+
 
 1. **Download the data.** Download the dataset for your group from the class GitHub repository (for example, with `git clone` or by downloading the files directly from GitHub). Describe the files you obtained and their format.
 2. **Identify the loci.** Use BLAST to identify each of the ten loci (for example, BLAST against the NCBI nucleotide database). Summarize the results in a locus table listing, for each locus, the gene name and a brief description of its function.
