@@ -1,4 +1,4 @@
-Description of ASTRAL
+# Description of ASTRAL
 
 ASTRAL (Accurate Species Tree Algorithm) is a command-line phylogenomic tool that estimates a species tree under the multispecies coalescent (MSC) model. Instead of concatenating sequence alignments into a single supermatrix, ASTRAL takes a set of unrooted maximum likelihood gene trees as input, packages them into quartets, and searches for the species tree that maximizes the number of shared quartets across all the input loci. Branch support is calculated as local posterior probabilities (LPP).
 
