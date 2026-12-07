@@ -130,10 +130,17 @@ Calculating the average nRF values for the **ASTRAL tree**: (.286+.286+.143+.143
 
 This shows that on average, the ASTRAL tree was closer on average to the concatenated gene trees.  Interestingly, both had one locus with an RF of 0, indicating that both had a species tree that exactly matched the inferred gene tree.  The differences in these trees are likely due to factors such as incomplete lineage sorting.  Specifically, the most related species do not always get the most closely related gene variants.  If a species carries an ancestral variant that other species do not, phylogenomic analysis may incorrectly place the species at an earlier node.  As we only have 10 loci per species, our sequences in one of these two species may have more ancestral variants, or a number of quick branches may lead to errors, leading to incorrect species trees being inferred.  As we see in our comparison with the OrthoMaM tree, this is consistent with our findings.  
 
+**ML and ASTRAL trees**
+![alt text](https://github.com/PatrickBiernat/project_repository/blob/main/phylogenomic_analysis./tree_comparison/tree_comparison.png)
+
 #### Comparison with the OrthoMaM v11a (Allio et al., 2022) reference tree:
 Comparing to the reference tree, both the ML concatenation tree and ASTRAL tree generally match.  However, in this case, the ML Concatenation tree is actually more accurate than the ASTRAL tree, going back to the difference with Dasypus novemcinctus and Loxodonta africana.  In the reference tree, those two are a separate group and more closely related than the ASTRAL tree would suggest.  This also points to ILS being a cause of error, as the split between those two groups occur much closer than other species in our analysis.  
 Additionally, both the ML and ASTRAL trees did not correctly group Myotis brandtii (vesper bat), Tursiops truncatus (common bottlenose dolphin), and Canis familiaris (dog).  The reference tree shows Myotis brandtii as being an outgroup, where our analysis shows Canis familiaris as the outgroup.  
 Note that Tupaia belangeri (northern treeshrew) was not shown on the reference tree, so Tupaia chinensis was used due to it being in the same genus.
+
+**OrthoMaM reference tree with species used in analysis**
+![alt text](https://github.com/PatrickBiernat/project_repository/blob/main/phylogenomic_analysis./Orthomam_tree_annotated.jpg)
+
 
 Challenges: 
 - A bug where a file extension was accidentally changed to .tree instead of .nwk made initial RF calculations incorrect.
