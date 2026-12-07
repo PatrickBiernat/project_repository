@@ -1,7 +1,6 @@
 # Step 8: Comparing Trees:
 Tools used: gotree, awk, cat, scp, paste, wc
 
-Goal: Compare the trees and discuss. Compare the two rooted trees and identify any nodes where they differ, for example by calculating the Robinson–Foulds (RF) distance. Discuss possible causes of any differences, such as incomplete lineage sorting, gene tree estimation error, limited phylogenetic signal in individual loci, or model choice. If the trees agree, discuss why that might be the case.
 
 ## Tutorial:
 After completing step 7 and generating the trees, they can now be compared.
@@ -40,8 +39,22 @@ resulting in our output of:
 ### Step 4:
 The conda environment is then deactivated with `conda deactivate`, and the server is exited using `exit`.  Next, we use the secure copy protocol to recursively copy the ~/phylogenomic_analysis folder to our personal machine with `scp -r username@erdos.dsm.fordham.edu:~/phylogenomic_analysis ~/`, substituting `~/` with `"$HOME"` if using a Windows machine.
 
+## Analysis of trees:
+Goal: Compare the trees and discuss. Compare the two rooted trees and identify any nodes where they differ, for example by calculating the Robinson–Foulds (RF) distance. Discuss possible causes of any differences, such as incomplete lineage sorting, gene tree estimation error, limited phylogenetic signal in individual loci, or model choice. If the trees agree, discuss why that might be the case.
+
+### Comparison of trees:
+Our ML Concatenation and ASTRAL trees differ in one key area:  Our ML Concatenation tree places Dasypus novemcinctus (nine-banded armadillo) and Loxodonta africana (African savanna elephant) as being more closely related than the ASTRAL tree, which has Dasypus novemcinctus as one common ancestor removed from Loxodonta africana.  
+
+Calculating the average nRF values for the **ML concatenation tree**: (.429+.143+.286+.000+.429+.286+.143+.286+.143+.286)/10 = **.2431**
+Calculating the average nRF values for the **ASTRAL tree**: (.286+.286+.143+.143+.286+.429+.000+.143+.143+.143)/10 = **.2002**
+
+This shows that on average, the ASTRAL tree was closer on average to the concatenated gene trees.  Interestingly, both had one locus with an RF of 0, indicating that both had a species tree that exactly matched the inferred gene tree.
+
+### Comparison with the OrthoMaM v11a (Allio et al., 2022) reference tree:
+Comparing to the reference tree, both the ML concatenation tree and ASTRAL tree generally match.  However, in this case, the ML Concatenation tree is actually more accurate than the ASTRAL tree, going back to the difference with Dasypus novemcinctus and Loxodonta africana.  In the reference tree, those two are a separate group and more closely related than the ASTRAL tree would suggest.  Additionally, both the ML and ASTRAL trees did not correctly group Myotis brandtii (vesper bat), Tursiops truncatus (common bottlenose dolphin), and Canis familiaris (dog).  The reference tree shows Myotis brandtii as being an outgroup, where our analysis shows Canis familiaris as the outgroup.  Note that Tupaia belangeri (northern treeshrew) was not shown on the reference tree, so Tupaia chinensis was used due to it being in the same genus.
 
 Challenge: A bug where a file extension was accidentally changed to .tree instead of .nwk made initial RF calculations incorrect, debugged via AI.
 
 Reference:
-Lemoine F, Gascuel O. Gotree/Goalign: toolkit and Go API to facilitate the development of phylogenetic workflows. NAR Genom Bioinform. 2021 Aug 11;3(3):lqab075. doi: 10.1093/nargab/lqab075. PMID: 34396097; PMCID: PMC8356961.
+- Lemoine F, Gascuel O. Gotree/Goalign: toolkit and Go API to facilitate the development of phylogenetic workflows. NAR Genom Bioinform. 2021 Aug 11;3(3):lqab075. doi: 10.1093/nargab/lqab075. PMID: 34396097; PMCID: PMC8356961.
+- Allio R, Delsuc F, Belkhir K, Douzery EJP, Ranwez V, Scornavacca C. 2024. OrthoMaM v12: a database of curated single-copy ortholog alignments and trees to study mammalian evolutionary genomics. Nucleic Acids Research 52(D1): D529–D535. https://doi.org/10.1093/nar/gkad834
