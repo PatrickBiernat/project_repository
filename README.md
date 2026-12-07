@@ -37,4 +37,4 @@ One large area of investigation that was not fully pursued was the use of altern
 ### Use of AI Tools:
 Patrick - Claude was used for debugging code, investigating new software packages, and confirming conceptual understanding.
 
-Meghan - Gemini was used for debugging code and confirmation of concepts as well, in addition to streamlining and editing code to be more efficient.
+Meghan - Gemini was used for debugging code, in addition to streamlining and editing code to be more efficient and most applicable to our data. Gemini also used to confirm/explain concepts when explaining steps of analysis.
