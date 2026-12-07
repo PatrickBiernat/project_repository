@@ -1,12 +1,11 @@
-# project_repository
-Bioinformatics Final Project Repository
+# Bioinformatics Final Project Repository
 
 ## About:
 ### Research Question:
 When comparing ASTRAL and ML Concatenation Species Trees in a limited dataset, are the areas that the two disagree in the same areas that disagree with the OrthoMAM Reference Tree?
 
 ### Approach:
-To test this question, we utilized an analysis pipeline that took an input of 10 orthologous loci, each with sequences from 10 species, from the OrthoMAM database.  These sequences were then identified, aligned, had gene trees inferred and then had species trees inferred.  Finally, these trees were plotted and compared with the OrthoMAM reference tree.  
+To test this question, we utilized an analysis pipeline that took an input of 10 orthologous loci, each with sequences from 10 species, from the OrthoMAM database.  These sequences were then identified, aligned, had gene trees inferred and then had species trees inferred.  Finally, these trees were plotted and compared with the OrthoMAM reference tree.  For the creation of these trees, we utilized an analysis pipeline primarily based off of the phylogeny analysis tutorial presented in class 25.
 
 ### Alternative approaches:
 One large area of investigation that was not fully pursued was the use of alternative tree creation algorithms.  Specifically, Bayesian algorithms were briefly looked into, especially as their increased computational requirements were partially offset by the relatively small dataset.  However, the tools that were researched (e.g., BPP, MrBayes, StarBEAST3) would have been difficult to implement.  Major concerns included: 
@@ -14,6 +13,8 @@ One large area of investigation that was not fully pursued was the use of altern
 - Bayesian techniques are especially susceptible to incorrect prior parameters, which would be difficult to infer or require additional computations to find
 
 ## Tutorial Text:
+Commands used are located in the Commands.sh file.
+
 ### Step 1: Data download:
 The files were downloaded through GitHub by clicking on our group and downloading 10 individual FASTA files. Each file had 10 sequences for 10 different species.
 FASTA files are a type of plain-text format for nucleotide or amino acid sequences. They contain a header (>), information about the sequence, and then a line break followed by the sequence.
@@ -31,7 +32,7 @@ Note: There is a way of doing this in command-line, however it is a more user fr
 - Keep the standard settings. Click on the BLAST button.
 - The output will generate lots of information. The first link under description shows the closest match in the database. Report the species name, gene name, and gene symbol, which are all located in that link. Report the E-value (the number of hits expected to occur by chance) and the percent identity (the percentage of identical aligned positions between your query sequence and the database sequences).
 - Over the related information header on the right side of the page, there is a link for gene - associated gene details. Click on that and scroll down to find the gene functions.
-- Build a table in a document with all the information above. Repeat for each species and FASTA file.
+- Build a table (/DataTable.csv) in a document with all the information above. Repeat for each species and FASTA file.
 
 #### Limitations: 
 Doing the BLAST analysis manually for each file can be time-consuming, as you have to wait for the website to load and reupload a new file. However, the wait time is not very long and takes a similar amount of time as doing it through the command line.
@@ -41,7 +42,7 @@ MAFFT/maftt is a command-line or tool (also an online server through web interfa
 
 MAFFT was used to align the FASTA sequences using the command line. 
 
-A for loop was used to cycle through every FASTA file. Then the alignment length of each locus was printed into a table. Lastly, the alingments were copied into iqtree for the next step.
+A for loop was used to cycle through every FASTA file. Then the alignment length of each locus was printed into a table (/DataTable.csv). Lastly, the alingments were copied into iqtree for the next step.
 
 ### Step 4: Creation of gene trees
 IQ-TREE is an open-source software package for inferring phylogenetic likelihood.
@@ -80,7 +81,6 @@ Both the concatenation ML tree and the ASTRAL species tree were rooted on *Ornit
 
 Comparing Trees:
 Tools used: gotree, awk, cat, scp, paste, wc
-
 
 #### Tutorial:
 After completing step 7 and generating the trees, they can now be compared.
