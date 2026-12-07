@@ -30,7 +30,7 @@ conda install -c bioconda -c conda-forge astral-tree gotree biopython matplotlib
 ###########################
 ##### mafft alignment #####
 ###########################
-
+###STEP 3
 ### change to the directory with unaligned loci
 cd ~/phylogenomic_analysis/orthomam_dataset
 
@@ -48,7 +48,7 @@ cp *_mafft.fasta ~/phylogenomic_analysis/iqtree_analysis/
 ###########################
 ##### iqtree analysis #####
 ###########################
-
+###STEP 4 AND 5
 ### change to the iqtree_analysis directory
 cd ~/phylogenomic_analysis/iqtree_analysis
 
@@ -86,7 +86,7 @@ grep "BEST SCORE FOUND :" *_mafft.fasta.log | awk '{sum += $NF} END {printf "Sum
 ###########################
 ##### astral analysis #####
 ###########################
-
+###STEP 6
 ### create the astral_analysis directory
 mkdir -p ~/phylogenomic_analysis/astral_analysis
 
@@ -105,7 +105,7 @@ cat out.log
 ###########################################################
 ##### iqtree concatenation and astral tree comparison #####
 ###########################################################
-
+###STEP 7
 ### create the tree_comparison directory
 mkdir ~/phylogenomic_analysis/tree_comparison
 
@@ -172,7 +172,7 @@ EOF
 ###########################################################
 ##### gene, concatenation, and astral tree comparison #####
 ###########################################################
-
+###STEP 8
 ### copy the ten ML locus trees to the tree_comparison directory
 cp ~/phylogenomic_analysis/astral_analysis/10_ml_trees.nwk ~/phylogenomic_analysis/tree_comparison/
 
